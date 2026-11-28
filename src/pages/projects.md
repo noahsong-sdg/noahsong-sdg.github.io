@@ -6,7 +6,12 @@ title: Projects
 
 <div class="project-stack">
   <section class="project-card">
-    <h3><a href="https://github.com/noahsong-sdg/mass-spinner">Mass Spinner</a> <span class="project-year">(November 2026–present)</span></h3>
+    <h3><a href="https://github.com/noahsong-sdg/mass-spinner">Physics Steeze</a> <span class="project-year">(November 2026–present)</span></h3>
+  </section>
+
+  <section class="project-card">
+    <h3><a href="https://github.com/noahsong-sdg/sc-dft-exp">Superconducting DFT Benchmark</a> <span class="project-year">(November 2026–present)</span></h3>
+    <p>Comparing superconducting density functional theory with an isotropic Migdal–Eliashberg solver, with niobium as a detailed test case. The benchmark is in progress; it does not yet rank the two methods.</p>
   </section>
 </div>
 
