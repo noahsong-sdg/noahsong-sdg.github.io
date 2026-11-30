@@ -5,7 +5,7 @@ layout: page.njk
 
 - 21
 - christian theist
-- interested in how novel physics becomes industrialized
+- interested in how novel physics becomes industrialized! 
 
 - math and physics at CU Boulder in Colorado ('23-'26)
     - dabbled in [solid state quantum chemistry](https://github.com/noahsong-sdg/hubbard), [drug discovery](https://github.com/noahsong-sdg/trem2_unidock), and [topological QFT](/files/tqfts_noahsong.pdf).
@@ -16,4 +16,4 @@ layout: page.njk
 
 [LinkedIn](https://www.linkedin.com/in/noah-j-song) · [X](https://x.com/theophorus7)
 
-i am looking for technical ops roles at early stage deep-tech startups!
+i am looking for technical / ops roles at seed-or-earlier deep-tech startups!
