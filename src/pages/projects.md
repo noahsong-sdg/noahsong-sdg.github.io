@@ -5,13 +5,18 @@ title: Projects
 ### current
 
 <div class="project-stack">
-  <section class="project-card">
-    <h3><a href="https://github.com/noahsong-sdg/mass-spinner">Physics Steeze</a> <span class="project-year">(November 2026–present)</span></h3>
+  <section class="project-card has-art">
+    <pre class="project-art" data-art="tokamak" aria-hidden="true">{{ art.tokamak }}</pre>
+    <div class="project-body">
+      <h3><a href="https://github.com/noahsong-sdg/mass-spinner">Physics Steeze</a> <span class="project-year"></span></h3>
+    </div>
   </section>
 
-  <section class="project-card">
-    <h3><a href="https://github.com/noahsong-sdg/sc-dft-exp">Superconducting DFT Benchmark</a> <span class="project-year">(November 2026–present)</span></h3>
-    <p>Comparing superconducting density functional theory with an isotropic Migdal–Eliashberg solver, with niobium as a detailed test case. The benchmark is in progress; it does not yet rank the two methods.</p>
+  <section class="project-card has-art">
+    <pre class="project-art" data-art="niobium" aria-hidden="true">{{ art.niobium }}</pre>
+    <div class="project-body">
+      <h3><a href="https://github.com/noahsong-sdg/sc-dft-exp">Superconducting DFT Benchmark</a> <span class="project-year"></span></h3>
+    </div>
   </section>
 </div>
 
@@ -52,3 +57,5 @@ title: Projects
     <h3><a href="/school/">School</a> <span class="project-year">(Fall 2023–Fall 2025)</span></h3>
   </section>
 </div>
+
+<script src="{{ '/js/project-art.js' | url }}" defer></script>
