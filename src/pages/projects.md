@@ -8,14 +8,16 @@ title: Projects
   <section class="project-card has-art">
     <pre class="project-art" data-art="tokamak" aria-hidden="true">{{ art.tokamak }}</pre>
     <div class="project-body">
-      <h3><a href="https://github.com/noahsong-sdg/mass-spinner">Physics Steeze</a> <span class="project-year"></span></h3>
+      <h3><a href="https://atom-planetarium.pages.dev/">Atom Planetarium</a> <span class="project-year">(<a href="https://github.com/noahsong-sdg/steezy-physics-sims">code</a>)</span></h3>
+      <p>Interactive browser physics workbench for rotating plasma centrifuges, superconducting magnetic energy storage (SMES), and fusion beam-target studies.</p>
     </div>
   </section>
 
   <section class="project-card has-art">
     <pre class="project-art" data-art="niobium" aria-hidden="true">{{ art.niobium }}</pre>
     <div class="project-body">
-      <h3><a href="https://github.com/noahsong-sdg/sc-dft-exp">Superconducting DFT Benchmark</a> <span class="project-year"></span></h3>
+      <h3><a href="https://github.com/noahsong-sdg/sc-dft-exp">Superconducting Stability &amp; DFT Benchmarks</a> <span class="project-year"></span></h3>
+      <p>Microscopic magnetic-stability studies for low-&kappa; niobium superconductors on commodity hardware, plus archived IsoME/SCTK benchmarks.</p>
     </div>
   </section>
 </div>
@@ -23,6 +25,11 @@ title: Projects
 ### in my past
 
 <div class="project-stack">
+  <section class="project-card">
+    <h3><a href="https://github.com/noahsong-sdg/field-lab">Field Lab</a> <span class="project-year">(November 2026)</span></h3>
+    <p>Superconducting magnet geometry, load-line, and winding-grading experiments built alongside Wilson&rsquo;s <em>Superconducting Magnets</em>.</p>
+  </section>
+
   <section class="project-card">
     <h3><a href="https://github.com/noahsong-sdg/realnvp_jax">RealNVP in JAX</a> <span class="project-year">(November 2025)</span></h3>
   </section>

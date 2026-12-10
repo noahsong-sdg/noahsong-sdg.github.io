@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Noah J. Song — Resume</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.34in 0.48in;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Computer Modern Serif", "Latin Modern Roman", "STIX Two Text", "Georgia", "Times New Roman", serif;
+      font-size: 8.75pt;
+      line-height: 1.21;
+      color: #111;
+      background: #fff;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 4pt;
+    }
+    header h1 {
+      font-size: 18.5pt;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      margin-bottom: 1.5pt;
+    }
+    .contact {
+      font-size: 8.5pt;
+      color: #222;
+    }
+    .contact a {
+      color: #1b5e99;
+      text-decoration: none;
+    }
+    .sep {
+      margin: 0 4.5pt;
+      color: #555;
+    }
+    h2 {
+      font-size: 8.7pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #2b6ca3;
+      border-bottom: 0.6pt solid #2b6ca3;
+      padding-bottom: 1pt;
+      margin-top: 5.5pt;
+      margin-bottom: 3pt;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12pt;
+    }
+    .title {
+      font-weight: 700;
+    }
+    .org {
+      font-style: italic;
+    }
+    .date {
+      font-weight: 700;
+      font-size: 8.5pt;
+      white-space: nowrap;
+    }
+    .date-italic {
+      font-style: italic;
+      font-size: 8.5pt;
+      white-space: nowrap;
+    }
+    .entry {
+      margin-bottom: 3.5pt;
+    }
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+    ul {
+      margin-left: 12pt;
+      margin-top: 1pt;
+    }
+    li {
+      margin-bottom: 1.1pt;
+    }
+    li:last-child {
+      margin-bottom: 0;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      column-gap: 14pt;
+      margin-left: 12pt;
+      margin-top: 1pt;
+      margin-bottom: 1.5pt;
+    }
+    .skills-grid ul {
+      margin: 0;
+    }
+    .skills-line {
+      margin-bottom: 1.5pt;
+    }
+    a {
+      color: #1b5e99;
+      text-decoration: none;
+    }
+    sup {
+      font-size: 72%;
+      line-height: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Noah J. Song</h1>
+    <div class="contact">
+      <a href="mailto:noahjsong705@gmail.com">noahjsong705@gmail.com</a><span class="sep">&middot;</span>
+      <a href="https://noahsong-sdg.github.io/">noahsong-sdg.github.io</a><span class="sep">&middot;</span>
+      <a href="https://atom-planetarium.pages.dev/">atom-planetarium.pages.dev</a><span class="sep">&middot;</span>
+      <a href="https://www.linkedin.com/in/noah-j-song">LinkedIn</a><span class="sep">&middot;</span>
+      <a href="https://github.com/noahsong-sdg">GitHub</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Education</h2>
+    <div class="row">
+      <span class="title">University of Colorado, Boulder</span>
+      <span class="date">Boulder, Colorado</span>
+    </div>
+    <div class="row">
+      <span class="org">Physics &amp; Mathematics (Leave of absence &mdash; 3 years completed).</span>
+      <span class="date-italic">August 2023 &ndash; May 2026</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Technical Skills</h2>
+    <div class="skills-line"><strong>Programming Languages:</strong> Python, C++, Julia, LaTeX</div>
+    <div><strong>Libraries and Tools:</strong></div>
+    <div class="skills-grid">
+      <ul>
+        <li><strong>Data Processing:</strong> Numpy, Pandas, Polars, Scipy</li>
+        <li><strong>Machine Learning:</strong> Pytorch, Sci-Kit Learn, JAX; basic CUDA.</li>
+      </ul>
+      <ul>
+        <li><strong>Management:</strong> Git, Docker</li>
+        <li><strong>Misc:</strong> SLURM High Performance Computing</li>
+      </ul>
+    </div>
+    <div class="skills-line"><strong>Graduate Courses:</strong> Abstract Algebra I + II; Topology I + II; Computational Chemistry; Infinity Category Theory</div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+
+    <div class="entry">
+      <div class="row">
+        <span class="title">Cofounder &amp; CTO</span>
+        <span class="date">Dec 2025 &ndash; July 2026</span>
+      </div>
+      <div class="org">Archal (YC S26)</div>
+      <ul>
+        <li>Developed TypeScript/Node.js SDK and CLI tooling for AI-agent evaluation, including reusable test sessions, deterministic state resets, idempotent trace publishing, and Vitest integrations.</li>
+        <li>Built automated agent debugging workflows that convert execution traces into reproducible tests, evaluate fixes against pre-change baselines, and publish verified pull requests; strengthened REST/GraphQL service simulations through validation and adversarial testing.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <span class="title">Machine Learning Intern</span>
+        <span class="date">Sept 2025 &ndash; Dec 2025</span>
+      </div>
+      <div class="org">Great Sky</div>
+      <ul>
+        <li>Implemented a hyper-parameter module to study the effects of criticality in the simulated in-house hardware.</li>
+        <li>Rewrote simulation backend in JAX. Achieved 5-8x speedups and memory savings.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <span class="title">Quantum and Computational Chemistry Research</span>
+        <span class="date">Dec 2024 &ndash; Dec 2025</span>
+      </div>
+      <div class="org">Eaves Group</div>
+      <ul>
+        <li>Studied measure theory and algebraic geometry in application to quantum chemistry, presenting talks in the Rocky Mountain Mathematical Physics seminar.</li>
+        <li>Built a Python parameter-optimization pipeline for GFN1-xTB to tune element-wise parameters for solid-state band gap and lattice constant prediction.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <span class="title">Drug Discovery for Alzheimer&rsquo;s Disease</span>
+        <span class="date">May &ndash; Sept 2025</span>
+      </div>
+      <div class="org">Sprenger Group</div>
+      <ul>
+        <li>Set up and ran a high throughput virtual screen of 10<sup>10</sup> (10 billion) molecules to discover TREM2 agonists.</li>
+        <li>Used Virtual Flow and Unidock on CU&rsquo;s high performance cluster to achieve efficient results. Wrote automation scripts in Python to streamline analysis.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="row">
+        <span class="title">Research Experience for Undergraduates: Topological Data Analysis</span>
+        <span class="date">Summer 2024, Summer 2025</span>
+      </div>
+      <div class="org">CU Boulder Math Department; Dr. Markus Pflaum</div>
+      <ul>
+        <li>Studied algebraic topology and persistent homology for geometric analysis of high-dimensional landscapes.</li>
+        <li>Built a sublevel-set persistent homology pipeline to characterize molecular potential energy landscapes.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Selected Technical Projects</h2>
+    <ul>
+      <li><strong>Atom Planetarium</strong> (<a href="https://atom-planetarium.pages.dev/">atom-planetarium.pages.dev</a>, <em>Jul 2026 &ndash; Present</em>): Interactive browser workbench for rotating plasma centrifuge, superconducting magnetic energy storage (SMES), and fusion beam-target studies, backed by explicit scope registries and a 1,728-test numerical/UI suite.</li>
+      <li><strong>Plasma Centrifuge Stability &amp; Multifluid Modeling</strong> (<em>Fall 2026</em>): Performed 1D radial shear linear stability analysis (~15 &mu;s e-folding growth vs. 2.5 ms discharge pulses) and diagnosed operator-splitting stalls and species-heating sensitivity in axisymmetric multifluid centrifuge models.</li>
+      <li><strong>Superconducting Magnet &amp; Stability Studies</strong> (<em>Fall 2026</em>): Coupled finite-element mechanics, quench, and 20-year techno-economic modeling of REBCO/NbTi SMES for AI-cluster load smoothing, alongside public microscopic Nb magnetic-stability benchmarks (<a href="https://github.com/noahsong-sdg/sc-dft-exp">sc-dft-exp</a>, 165-test SRF suite).</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Honors &amp; Distinctions</h2>
+    <ul>
+      <li><strong>Jim &amp; Laura Marshall Scholarship (2025)</strong>, awarded to the undergraduate student with greatest promise in the mathematical sciences.</li>
+      <li><strong>Toji Fellowship (2025)</strong>, nominated by Dr. Joel Eaves.</li>
+      <li><strong>College of Arts &amp; Sciences Honors; Sigma Pi Sigma Physics Honors.</strong></li>
+      <li><strong>University of Colorado Hale Scholar (2023):</strong> Awarded to students based on academic achievement and rigor.</li>
+    </ul>
+  </section>
+</body>
+</html>

@@ -1,0 +1,114 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[top=0.36in,bottom=0.36in,left=0.48in,right=0.48in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{titlesec}
+\usepackage[hidelinks,colorlinks=true,urlcolor=linkblue]{hyperref}
+
+\definecolor{accent}{HTML}{2B6CA3}
+\definecolor{linkblue}{HTML}{1B5E99}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\titleformat{\section}{\normalfont\small\bfseries\color{accent}\MakeUppercase}{}{0pt}{}[\vspace{-6pt}\color{accent}\rule{\linewidth}{0.5pt}]
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+
+\setlist[itemize]{leftmargin=1.1em, itemsep=1.5pt, topsep=1.5pt, parsep=0pt}
+
+\begin{document}
+\fontsize{9.2}{11.2}\selectfont
+
+% Header
+\begin{center}
+  {\LARGE\bfseries Noah J. Song}\\[3pt]
+  {\small
+    \href{mailto:noahjsong705@gmail.com}{noahjsong705@gmail.com} \enspace$\cdot$\enspace
+    \href{https://noahsong-sdg.github.io/}{noahsong-sdg.github.io} \enspace$\cdot$\enspace
+    \href{https://atom-planetarium.pages.dev/}{atom-planetarium.pages.dev} \enspace$\cdot$\enspace
+    \href{https://www.linkedin.com/in/noah-j-song}{LinkedIn} \enspace$\cdot$\enspace
+    \href{https://github.com/noahsong-sdg}{GitHub}
+  }
+\end{center}
+\vspace{-4pt}
+
+\section{Education}
+\textbf{University of Colorado, Boulder} \hfill \textbf{Boulder, Colorado}\\
+\textit{Physics \& Mathematics (Leave of absence — 3 years completed).} \hfill \textit{August 2023 -- May 2026}
+
+\section{Technical Skills}
+\textbf{Programming Languages:} Python, C++, Julia, LaTeX\\
+\textbf{Libraries and Tools:}
+\vspace{-4pt}
+\begin{multicols}{2}
+\begin{itemize}
+  \item \textbf{Data Processing:} Numpy, Pandas, Polars, Scipy
+  \item \textbf{Machine Learning:} Pytorch, Sci-Kit Learn, JAX; basic CUDA.
+  \item \textbf{Management:} Git, Docker
+  \item \textbf{Misc:} SLURM High Performance Computing
+\end{itemize}
+\end{multicols}
+\vspace{-6pt}
+\textbf{Graduate Courses:} Abstract Algebra I + II; Topology I + II; Computational Chemistry; Infinity Category Theory
+
+\section{Experience}
+
+\textbf{Cofounder \& CTO} \hfill \textbf{Dec 2025 -- July 2026}\\
+\textit{Archal (YC S26)}
+\begin{itemize}
+  \item Developed TypeScript/Node.js SDK and CLI tooling for AI-agent evaluation, including reusable test sessions, deterministic state resets, idempotent trace publishing, and Vitest integrations.
+  \item Built automated agent debugging workflows that convert execution traces into reproducible tests, evaluate fixes against pre-change baselines, and publish verified pull requests; strengthened REST/GraphQL service simulations through validation and adversarial testing.
+\end{itemize}
+
+\vspace{3pt}
+\textbf{Machine Learning Intern} \hfill \textbf{Sept 2025 -- Dec 2025}\\
+\textit{Great Sky}
+\begin{itemize}
+  \item Implemented a hyper-parameter module to study the effects of criticality in the simulated in-house hardware.
+  \item Rewrote simulation backend in JAX. Achieved 5-8x speedups and memory savings.
+\end{itemize}
+
+\vspace{3pt}
+\textbf{Quantum and Computational Chemistry Research} \hfill \textbf{Dec 2024 -- Dec 2025}\\
+\textit{Eaves Group}
+\begin{itemize}
+  \item Studied measure theory and algebraic geometry in application to quantum chemistry, presenting talks in the Rocky Mountain Mathematical Physics seminar.
+  \item Built a Python parameter-optimization pipeline for GFN1-xTB to tune element-wise parameters for solid-state band gap and lattice constant prediction.
+\end{itemize}
+
+\vspace{3pt}
+\textbf{Drug Discovery for Alzheimer's Disease} \hfill \textbf{May -- Sept 2025}\\
+\textit{Sprenger Group}
+\begin{itemize}
+  \item Set up and ran a high throughput virtual screen of $10^{10}$ (10 billion) molecules to discover TREM2 agonists.
+  \item Used Virtual Flow and Unidock on CU's high performance cluster to achieve efficient results. Wrote automation scripts in Python to streamline analysis.
+\end{itemize}
+
+\vspace{3pt}
+\textbf{Research Experience for Undergraduates: Topological Data Analysis} \hfill \textbf{Summer 2024, Summer 2025}\\
+\textit{CU Boulder Math Department; Dr. Markus Pflaum}
+\begin{itemize}
+  \item Studied algebraic topology and persistent homology for geometric analysis of high-dimensional landscapes.
+  \item Built a sublevel-set persistent homology pipeline to characterize molecular potential energy landscapes.
+\end{itemize}
+
+\section{Selected Technical Projects}
+\begin{itemize}
+  \item \textbf{Atom Planetarium} (\href{https://atom-planetarium.pages.dev/}{atom-planetarium.pages.dev}, \textit{Jul 2026 -- Present}): Interactive browser workbench for rotating plasma centrifuge, superconducting magnetic energy storage (SMES), and fusion beam-target studies, backed by explicit scope registries and a 1,728-test numerical/UI suite.
+  \item \textbf{Plasma Centrifuge Stability \& Multifluid Modeling} (\textit{Fall 2026}): Performed 1D radial shear linear stability analysis ($\sim$15~$\mu$s e-folding growth vs.\ 2.5~ms discharge pulses) and diagnosed operator-splitting stalls and species-heating sensitivity in axisymmetric multifluid centrifuge models.
+  \item \textbf{Superconducting Magnet \& Stability Studies} (\textit{Fall 2026}): Coupled finite-element mechanics, quench, and 20-year techno-economic modeling of REBCO/NbTi SMES for AI-cluster load smoothing, alongside public microscopic Nb magnetic-stability benchmarks (\href{https://github.com/noahsong-sdg/sc-dft-exp}{sc-dft-exp}, 165-test SRF suite).
+\end{itemize}
+
+\section{Honors \& Distinctions}
+\begin{itemize}
+  \item \textbf{Jim \& Laura Marshall Scholarship (2025)}, awarded to the undergraduate student with greatest promise in the mathematical sciences.
+  \item \textbf{Toji Fellowship (2025)}, nominated by Dr. Joel Eaves.
+  \item \textbf{College of Arts \& Sciences Honors; Sigma Pi Sigma Physics Honors.}
+  \item \textbf{University of Colorado Hale Scholar (2023):} Awarded to students based on academic achievement and rigor.
+\end{itemize}
+
+\end{document}
