@@ -279,18 +279,140 @@ blockquote {
   font-style: normal;
 }
 
-.project-art .c-a { color: #2463c4; }
-.project-art .c-b { color: #2f93e0; }
-.project-art .c-c { color: #6ee7ff; }
-.project-art .c-d { color: #e6fbff; }
-.project-art .c-e { color: #ffc24d; }
-.project-art .c-f { color: #ff8438; }
-.project-art .c-g { color: #ff4f93; }
-.project-art .c-h { color: #4fc3e8; }
-.project-art .c-i { color: #e6fbff; }
-.project-art .c-j { color: #6f5cf0; }
-.project-art .c-k { color: #a99bff; }
-.project-art .c-l { color: #51647d; }
+.project-art .c-a, .jet .c-a { color: #2463c4; }
+.project-art .c-b, .jet .c-b { color: #2f93e0; }
+.project-art .c-c, .jet .c-c { color: #6ee7ff; }
+.project-art .c-d, .jet .c-d { color: #e6fbff; }
+.project-art .c-e, .jet .c-e { color: #ffc24d; }
+.project-art .c-f, .jet .c-f { color: #ff8438; }
+.project-art .c-g, .jet .c-g { color: #ff4f93; }
+.project-art .c-h, .jet .c-h { color: #4fc3e8; }
+.project-art .c-i, .jet .c-i { color: #e6fbff; }
+.project-art .c-j, .jet .c-j { color: #6f5cf0; }
+.project-art .c-k, .jet .c-k { color: #a99bff; }
+.project-art .c-l, .jet .c-l { color: #51647d; }
+
+/* Atom Planetarium: the torus opens a drawer of its studies. */
+
+.art-toggle,
+.drawer-hint {
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.art-toggle:focus-visible,
+.drawer-hint:focus-visible {
+  outline: 1px solid var(--ion);
+  outline-offset: 0.3rem;
+}
+
+.drawer-hint {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+.drawer-hint:hover {
+  color: var(--ion);
+}
+
+.drawer-hint span {
+  display: inline-block;
+  transition: transform 0.3s;
+}
+
+.is-open .drawer-hint span {
+  transform: rotate(180deg);
+}
+
+.project-drawer {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.project-drawer[hidden] {
+  display: none;
+}
+
+.project-drawer {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.drawer-row {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 0.6rem 0.4rem;
+  color: var(--text);
+  text-align: center;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  background: var(--background);
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  animation: drawer-in 0.25s calc(var(--i, 0) * 0.04s) both;
+}
+
+.drawer-row:hover {
+  color: var(--text);
+  border-color: var(--ion);
+}
+
+.drawer-title {
+  font-size: 0.85rem;
+  color: var(--gold);
+}
+
+.sub-art {
+  width: 36ch;
+  height: 14em;
+  font-size: 0.4rem;
+}
+
+/* While pieces are in flight, the drawings they will form stay blank. */
+.assembling .sub-art,
+.project-art.is-hidden,
+.drawer-hint.is-hidden {
+  visibility: hidden;
+}
+
+.project-drawer.leaving .drawer-row {
+  animation: drawer-out 0.3s calc((4 - var(--i, 0)) * 0.05s) both;
+}
+
+@keyframes drawer-in {
+  from { opacity: 0; transform: translateY(-0.6rem); }
+}
+
+@keyframes drawer-out {
+  to { opacity: 0; transform: translateY(-0.6rem); }
+}
+
+.art-flight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 10;
+  animation: none;
+  -webkit-mask: none;
+  mask: none;
+}
 
 @keyframes shimmer {
   from { -webkit-mask-position: 150% 0; mask-position: 150% 0; }
@@ -298,6 +420,11 @@ blockquote {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .drawer-row,
+  .project-drawer.leaving .drawer-row {
+    animation: none;
+  }
+
   .project-art {
     animation: none;
     -webkit-mask: none;
@@ -314,4 +441,211 @@ blockquote {
   .project-art {
     justify-self: center;
   }
+
+  .project-drawer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The /lists page: stealth jets drift behind the text, left to right. */
+
+main:has(.jet-sky) article {
+  position: relative;
+  isolation: isolate;
+  /* Tall enough for four jets, so the footer sits below them all. */
+  min-height: 62vh;
+}
+
+.jet-sky {
+  position: absolute;
+  top: -4rem;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  font: 0.42rem/1 Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+
+.jet {
+  position: absolute;
+  left: 0;
+  margin: 0;
+  opacity: 0.42;
+  white-space: pre;
+  will-change: transform;
+  animation: jet-fly 34s linear infinite;
+}
+
+.jet:nth-child(1) { top: 2%; animation-delay: -4s; }
+.jet:nth-child(2) { top: 26%; animation-duration: 46s; animation-delay: -27s; }
+.jet:nth-child(3) { top: 50%; animation-duration: 40s; animation-delay: -15s; }
+.jet:nth-child(4) { bottom: 0; animation-duration: 52s; animation-delay: -38s; }
+
+/* Each jet its own paint. 1: graphite. 2: the site blues (default). 3: violet dusk. 4: navy, blue exhaust. */
+.jet:nth-child(1) .c-a { color: #2d3240; }
+.jet:nth-child(1) .c-b { color: #4d566b; }
+.jet:nth-child(1) .c-c { color: #8f99ae; }
+.jet:nth-child(1) .c-d { color: #dde2ec; }
+.jet:nth-child(3) .c-a { color: #3b2b70; }
+.jet:nth-child(3) .c-b { color: #6f5cf0; }
+.jet:nth-child(3) .c-c { color: #b3a6ff; }
+.jet:nth-child(3) .c-d { color: #f1ecff; }
+.jet:nth-child(3) .c-f { color: #ff4f93; }
+.jet:nth-child(4) .c-a { color: #18214a; }
+.jet:nth-child(4) .c-b { color: #2a3a80; }
+.jet:nth-child(4) .c-c { color: #4a62c8; }
+.jet:nth-child(4) .c-d { color: #a9bcff; }
+.jet:nth-child(4) .c-e { color: #9fe9ff; }
+.jet:nth-child(4) .c-f { color: #6ee7ff; }
+
+.jet i {
+  font-style: normal;
+}
+
+.jet .c-f {
+  animation: flame 0.18s steps(2) infinite;
+}
+
+@keyframes jet-fly {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100vw); }
+}
+
+@keyframes flame {
+  50% { color: #ffc24d; }
+}
+
+.jet:nth-child(4) .c-f { animation-name: flame-cool; }
+
+@keyframes flame-cool {
+  50% { color: #e6fbff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jet {
+    left: 50%;
+    transform: translateX(-50%);
+    animation: none;
+  }
+
+  .jet .c-f {
+    animation: none;
+  }
+}
+
+/* Drawings after Boullée (lib/boullee.js): sepia ink with a few cool accents. */
+
+.boullee {
+  margin: 0 0 2rem;
+  overflow: hidden;
+  font: 0.42rem/1 Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  color: #7d6c55;
+}
+
+.boullee-wide {
+  width: max-content;
+  max-width: 100vw;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.boullee i { font-style: normal; }
+.boullee .c-a { color: #3b3227; }
+.boullee .c-b { color: #7d6c55; }
+.boullee .c-c { color: #c2ad8a; }
+.boullee .c-d { color: #f3e6cc; }
+.boullee .c-e { color: #ffc24d; }
+.boullee .c-g { color: #5d6b45; }
+.boullee .c-l { color: #51473a; }
+
+/* Cool accents: Boullée by way of Hyperion. */
+.boullee .c-h { color: #7fe3ff; }
+.boullee .c-k { color: #4f7cff; }
+.boullee .c-m { color: #a98bff; }
+
+/* Homepage: Newton's cenotaph faint behind the text. */
+/* Homepage: the bio sits close under the name. */
+body:has(.newton) header + main { margin-top: 1.5rem; }
+
+/* Positioned against the whole page body, not the text column. */
+body:has(.newton) {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Clip the wide drawing at the window edges. Set on html too: otherwise the
+   body's overflow passes up to the viewport and the page scrolls sideways. */
+html:has(.newton),
+body:has(.newton) { overflow-x: clip; }
+
+/* Sized to the whole window, not the text column: centered on the page, its top
+   just under the navbar, level with the name. */
+.newton {
+  position: absolute;
+  top: 5.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+  display: grid;
+  width: max-content;
+  pointer-events: none;
+  opacity: 0.32;
+  /* Muted, so the text in front stays easy to read. */
+  filter: saturate(0.65);
+}
+
+.newton pre {
+  grid-area: 1 / 1;
+  margin: 0;
+  /* 150 columns at ~0.6em each: about 95% of the window wide. */
+  font-size: var(--newton-size, min(1.05vw, 1.1rem));
+  overflow: visible;
+}
+
+/* The armillary rings are drawn in link gold elsewhere; here they are pale stone,
+   so nothing behind the text looks like a link. */
+.newton .c-e { color: #d8cbb2; }
+
+.newton .newton-night,
+.newton.is-night .newton-day { visibility: hidden; }
+.newton.is-night .newton-night { visibility: visible; }
+
+/* Writing: the opera section, its side walls running to the screen edges. */
+.opera {
+  width: 100vw;
+  margin: 0 0 2.5rem calc(50% - 50vw);
+  overflow: hidden;
+}
+
+.opera pre {
+  width: max-content;
+  margin: 0;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.55rem;
+  overflow: visible;
+}
+
+/* A few characters flash now and then, like light catching stone. */
+.boullee .spark {
+  animation: spark 1.4s ease-out;
+}
+
+@keyframes spark {
+  0% { color: inherit; text-shadow: none; }
+  25% { color: #fff; text-shadow: 0 0 6px #9fe9ff, 0 0 12px #4f7cff; }
+  100% { text-shadow: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boullee .spark { animation: none; }
+}
+
+@media (max-width: 640px) {
+  .boullee { font-size: 0.24rem; }
+  .opera pre { font-size: 0.3rem; }
 }

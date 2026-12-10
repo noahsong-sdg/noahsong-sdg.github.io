@@ -7,6 +7,11 @@ layout: base.njk
 </header>
 <main>
   <article>
+    {% if jets and jets.length %}
+    <div class="jet-sky" aria-hidden="true">
+      {% for name in jets %}<pre class="jet" style="--i: {{ loop.index0 }}">{{ jetArt[name] | safe }}</pre>{% endfor %}
+    </div>
+    {% endif %}
     {{ content | safe }}
   </article>
 </main>
