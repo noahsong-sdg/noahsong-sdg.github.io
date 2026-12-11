@@ -567,8 +567,8 @@ main:has(.jet-sky) article {
 .boullee .c-m { color: #a98bff; }
 
 /* Homepage: Newton's cenotaph faint behind the text. */
-/* Homepage: the bio sits close under the name. */
-body:has(.newton) header + main { margin-top: 1.5rem; }
+/* Page content sits close under the title. */
+header + main { margin-top: 1.5rem; }
 
 /* Positioned against the whole page body, not the text column. */
 body:has(.newton) {
