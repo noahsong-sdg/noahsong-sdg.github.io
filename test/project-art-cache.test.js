@@ -1,0 +1,23 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+test('scene memo survives template reload and invalidates when generator bytes change', t => {
+  const root=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'site-art-cache-')));
+  t.after(() => { delete globalThis[Symbol.for('noahsong.site.project-art')]; fs.rmSync(root,{recursive:true,force:true}); });
+  fs.writeFileSync(path.join(root,'package.json'), JSON.stringify({type:'commonjs'}));
+  fs.mkdirSync(path.join(root,'src')); fs.mkdirSync(path.join(root,'lib'));
+  const template=path.join(root,'src/project-art.11ty.js');
+  const generator=path.join(root,'lib/ascii-art.js');
+  fs.copyFileSync(path.resolve(__dirname,'../src/project-art.11ty.js'),template);
+  const code = value => `module.exports={scenes:{sample:()=>${value}},frames:f=>[f()]};`;
+  fs.writeFileSync(generator,code(1));
+  const render=() => { delete require.cache[template]; return require(template).render(); };
+  assert.equal(render(),'{"sample":[1]}');
+  const cache=globalThis[Symbol.for('noahsong.site.project-art')];
+  assert.equal(render(),'{"sample":[1]}');
+  assert.equal(globalThis[Symbol.for('noahsong.site.project-art')],cache);
+  fs.writeFileSync(generator,code(2)); delete require.cache[generator];
+  assert.equal(render(),'{"sample":[2]}');
+});

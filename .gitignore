@@ -22,3 +22,6 @@ public
 .obsidian/plugins
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
+
+.site-build-*
+.site-build-lock

@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const test = require("node:test");
 
 test("writing index lists posts newest first without descriptions", () => {
-  const html = fs.readFileSync("public/writing/index.html", "utf8");
+  const html = fs.readFileSync(require("node:path").join(process.env.SITE_OUTPUT || "public", "writing/index.html"), "utf8");
   const items = [...html.matchAll(/<section class="post-list-item">([\s\S]*?)<\/section>/g)];
   const dates = items.map(([, item]) => {
     const displayDate = item.match(/<p class="post-meta">([^<]+)<\/p>/)?.[1];

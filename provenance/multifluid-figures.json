@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "status": "retained historical figures; byte identity checked, computational reproduction not established",
+  "historicalInputs": "unavailable: retired ~/Developer/marathon solver/experiment inputs are not supplied by talk or solver-salvage",
+  "sourceRecord": "research/marathon/talk/README.md and research/marathon/MAP.md",
+  "figures": [
+    {
+      "destination": "src/files/posts/experiments-with-multifluid-models/endplates.png",
+      "sha256": "db6851399a9cacfa0b9a7f609ff04dbce5c06defba61562c20007651870b4940",
+      "source": {
+        "owner": "research/marathon",
+        "edition": "9d00a2e7892902af0b79ee1c7cba9466ef592697:talk/out retained snapshot 2026-12-10",
+        "path": "talk/out/endplates.png",
+        "sha256": "db6851399a9cacfa0b9a7f609ff04dbce5c06defba61562c20007651870b4940"
+      }
+    },
+    {
+      "destination": "src/files/posts/experiments-with-multifluid-models/ext-stability-sweep.png",
+      "sha256": "ba83b03cd0273dee0e56112a1e28e52ca9e2668b5bb99977affe938a50a29998",
+      "source": {
+        "owner": "research/marathon",
+        "edition": "9d00a2e7892902af0b79ee1c7cba9466ef592697:talk/out retained snapshot 2026-12-10",
+        "path": "talk/out/ext-stability-sweep.png",
+        "sha256": "ba83b03cd0273dee0e56112a1e28e52ca9e2668b5bb99977affe938a50a29998",
+        "retainedTarget": "track-03 separately retained figure; talk/out is a symlink"
+      }
+    },
+    {
+      "destination": "src/files/posts/experiments-with-multifluid-models/growth.png",
+      "sha256": "db998850def475574340624a7200aa51dfd63d0753fd1d4b6c0136ec87e83150",
+      "source": {
+        "owner": "research/marathon",
+        "edition": "9d00a2e7892902af0b79ee1c7cba9466ef592697:talk/out retained snapshot 2026-12-10",
+        "path": "talk/out/growth.png",
+        "sha256": "db998850def475574340624a7200aa51dfd63d0753fd1d4b6c0136ec87e83150"
+      }
+    },
+    {
+      "destination": "src/files/posts/experiments-with-multifluid-models/heatsplit_map.png",
+      "sha256": "ab0d5551f1f10ce85d5fe80373a9c9f768230d73cd941b1242e9ab54c4fa0a88",
+      "source": {
+        "owner": "research/marathon",
+        "edition": "9d00a2e7892902af0b79ee1c7cba9466ef592697:talk/out retained snapshot 2026-12-10",
+        "path": "talk/out/heatsplit_map.png",
+        "sha256": "ab0d5551f1f10ce85d5fe80373a9c9f768230d73cd941b1242e9ab54c4fa0a88"
+      }
+    },
+    {
+      "destination": "src/files/posts/experiments-with-multifluid-models/refinement.png",
+      "sha256": "4420ad6e80d4b3f0c5bfa5904494f06f2000e6c191d341f5fea2fce6b18fa9a2",
+      "source": {
+        "owner": "research/marathon",
+        "edition": "9d00a2e7892902af0b79ee1c7cba9466ef592697:talk/out retained snapshot 2026-12-10",
+        "path": "talk/out/refinement.png",
+        "sha256": "4420ad6e80d4b3f0c5bfa5904494f06f2000e6c191d341f5fea2fce6b18fa9a2"
+      }
+    }
+  ]
+}

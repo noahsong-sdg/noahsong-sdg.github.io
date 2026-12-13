@@ -1,30 +1,23 @@
 {
-  "name": "smol-11ty-starter",
+  "name": "noah-song-site",
   "version": "1.0.0",
-  "description": "Extremely minimal Eleventy starter to kickstart a simple multi-page site / a nearly opinionless foundation to continue building on",
+  "description": "Noah Song's personal website and technical writing",
   "main": "index.html",
   "scripts": {
     "start": "node tools/eleventy.js --serve",
     "build": "node tools/eleventy.js",
-    "test": "npm run build && node --test test/*.test.js",
-    "import-post": "node tools/import-post.js"
+    "test": "node tools/test.js",
+    "import-post": "node tools/import-post.js",
+    "resume": "node tools/build-resume.js",
+    "clean": "node tools/clean.js"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/5t3ph/smol-11ty-starter.git"
+    "url": "git+https://github.com/noahsong-sdg/noahsong-sdg.github.io.git"
   },
-  "keywords": [
-    "11ty",
-    "11ty-starter",
-    "eleventy",
-    "eleventy-starter",
-    "eleventy-sample",
-    "11ty-template"
-  ],
-  "author": "5t3ph",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/5t3ph/smol-11ty-starter/issues"
+    "url": "https://github.com/noahsong-sdg/noahsong-sdg.github.io/issues"
   },
   "dependencies": {
     "@11ty/eleventy": "3.1.6",
@@ -36,5 +29,10 @@
   "overrides": {
     "chokidar": "4.0.3",
     "argparse": "2.0.1"
-  }
+  },
+  "engines": {
+    "node": ">=26.5.0 <27",
+    "npm": ">=11.17.0 <12"
+  },
+  "packageManager": "npm@11.17.0"
 }

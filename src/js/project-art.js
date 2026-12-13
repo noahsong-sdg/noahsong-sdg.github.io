@@ -27,28 +27,42 @@
     shown.set(art, frame);
   };
 
-  const observer = new IntersectionObserver(entries => entries.forEach(e =>
-    e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
-  arts.forEach(art => observer.observe(art));
-
-  // If this fails to load, the static render in the page stays in place.
-  fetch(new URL("project-art.json", document.currentScript.src)).then(r => r.ok ? r.json() : null).then(data => {
-    if (!data) return;
-    scenes = data;
-    let last = -1;
-    const draw = now => {
-      const tick = Math.floor(now / 100);
-      if (tick !== last && !still.matches) {
-        last = tick;
-        for (const art of visible) {
-          const frames = scenes[art.dataset.art];
-          if (frames && !paused.has(art)) paint(art, frames[tick % frames.length]);
-        }
+  let loop = null, loading = false, last = -1;
+  const animationURL = new URL("project-art.json", document.currentScript.src);
+  const draw = now => {
+    loop = null;
+    const tick = Math.floor(now / 100);
+    if (tick !== last) {
+      last = tick;
+      for (const art of visible) {
+        const frames = scenes[art.dataset.art];
+        if (frames && !paused.has(art)) paint(art, frames[tick % frames.length]);
       }
-      requestAnimationFrame(draw);
-    };
-    requestAnimationFrame(draw);
-  }).catch(() => {});
+    }
+    updateMotion();
+  };
+  function updateMotion() {
+    if (still.matches || !visible.size) {
+      if (loop !== null) cancelAnimationFrame(loop);
+      loop = null;
+      return;
+    }
+    if (!scenes && !loading) {
+      loading = true;
+      // Failure leaves the readable static HTML and drawer controls available.
+      fetch(animationURL).then(r => r.ok ? r.json() : null).then(data => {
+        scenes = data;
+        if (scenes) updateMotion();
+      }).catch(() => {});
+    }
+    if (scenes && loop === null) loop = requestAnimationFrame(draw);
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target));
+    updateMotion();
+  });
+  arts.forEach(art => observer.observe(art));
+  still.addEventListener("change", updateMotion);
 
   // ---- The drawer: the torus is crushed, then its pieces flow into the studies. ----
 
@@ -136,6 +150,14 @@
     const ctx = canvas.getContext("2d");
     const font = `${getComputedStyle(torus).fontSize} ${getComputedStyle(torus).fontFamily}`;
     const start = performance.now();
+    let flightFrame;
+    const finish = () => {
+      cancelAnimationFrame(flightFrame);
+      still.removeEventListener("change", stopForStill);
+      done(canvas);
+    };
+    const stopForStill = () => { if (still.matches) finish(); };
+    still.addEventListener("change", stopForStill);
     const frame = now => {
       const time = Math.min(duration, now - start);
       if (canvas.width !== innerWidth * dpr) size();
@@ -154,10 +176,10 @@
         if (f !== ctx.font) ctx.font = f;
         ctx.fillText(p.ch, p.x, p.y);
       }
-      if (time < duration) requestAnimationFrame(frame);
-      else done(canvas);
+      if (time < duration) flightFrame = requestAnimationFrame(frame);
+      else finish();
     };
-    requestAnimationFrame(frame);
+    flightFrame = requestAnimationFrame(frame);
   });
 
   // The hint's words reform into a dagger, which stabs into the torus.
@@ -176,7 +198,7 @@
   const liveTorus = () => scenes.tokamak[Math.floor(performance.now() / 100) % scenes.tokamak.length];
 
   async function open() {
-    if (still.matches || !scenes) return setOpen(true);
+    if (still.matches || !scenes) { state = "open"; return setOpen(true); }
     state = "moving";
     paused.add(torus);
     const box = cells(torus, shown.get(torus) || liveTorus());
@@ -260,7 +282,7 @@
   // Closing is one motion: every piece flies straight from its drawing back into the torus.
   const RETURN = 760;
   async function close() {
-    if (still.matches || !scenes) { paused.delete(torus); return setOpen(false); }
+    if (still.matches || !scenes) { state = "closed"; paused.delete(torus); return setOpen(false); }
     state = "moving";
     const heap = cells(torus, shown.get(torus) || liveTorus()).out;
     const frame = liveTorus();
