@@ -1,3 +1,5 @@
+const fs = require('node:fs');
+
 // Eleventy 3 supplies globs; Chokidar 4 accepts files and directories.
 // Watch each glob's directory so edits and newly created posts trigger builds.
 function directoryTargets(targets) {
@@ -8,6 +10,8 @@ function directoryTargets(targets) {
 }
 function adaptWatchTargets(eleventy) {
   const getTargets = eleventy.getWatchedFiles.bind(eleventy);
-  eleventy.getWatchedFiles = async () => directoryTargets(await getTargets());
+  // Chokidar 4.0.3 decrements _readyCount twice on ENOENT targets, emitting
+  // "ready" before existing directories finish scanning; filter missing paths.
+  eleventy.getWatchedFiles = async () => directoryTargets(await getTargets()).filter(target => fs.existsSync(target));
 }
 module.exports = { directoryTargets, adaptWatchTargets };
