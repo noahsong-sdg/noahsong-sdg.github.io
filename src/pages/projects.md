@@ -41,7 +41,7 @@ title: Projects
   <section class="project-card has-art">
     <pre class="project-art" data-art="plasma" aria-hidden="true">{{ art.plasma }}</pre>
     <div class="project-body">
-      <h3><a href="/writing/experiments-with-multifluid-models/">plasma physics</a> <span class="project-year">(<a href="https://github.com/noahsong-sdg/omega-research/tree/main/marathon">code</a>)</span></h3>
+      <h3><a href="/writing/experiments-with-multifluid-models/">isotope separation</a> <span class="project-year">(<a href="https://github.com/noahsong-sdg/plasma-centrifuge">code</a>)</span></h3>
       <p>playing with multifluid models of spinning plasmas.</p>
     </div>
   </section>
@@ -61,7 +61,7 @@ title: Projects
   <section class="project-card has-art">
     <pre class="project-art" data-art="vortices" aria-hidden="true">{{ art.vortices }}</pre>
     <div class="project-body">
-      <h3>vortices in sc magnets <span class="project-year">(October 2026)</span></h3>
+      <h3><a href="https://github.com/noahsong-sdg/flux-pinning">vortices in sc magnets</a> <span class="project-year">(October 2026)</span></h3>
       <p>simulated sc thin films using time dependent ginzburg landau. mostly slop</p>
     </div>
   </section>
@@ -75,7 +75,7 @@ title: Projects
   </section>
 
   <section class="project-card">
-    <h3>REBCO manufacturing economics</h3>
+    <h3><a href="https://github.com/noahsong-sdg/rebco-factory-model">REBCO manufacturing economics</a></h3>
     <p>modeled how defects, repairs and qualification delays affect the economics of making superconducting tape. in one simulation, clustering defects instead of scattering them raised usable yield from 72% to 92% for orders requiring at least 500 m per piece. but its SLOP and UNREFINED b/c i got bored</p>
   </section>
 
