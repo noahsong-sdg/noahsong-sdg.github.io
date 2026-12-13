@@ -42,7 +42,7 @@ title: Projects
     <pre class="project-art" data-art="plasma" aria-hidden="true">{{ art.plasma }}</pre>
     <div class="project-body">
       <h3><a href="/writing/experiments-with-multifluid-models/">plasma physics</a> <span class="project-year">(<a href="https://github.com/noahsong-sdg/omega-research/tree/main/marathon">code</a>)</span></h3>
-      <p>playing with multifluid models of spinning plasmas. i want to get to the frontier of plasma physics.</p>
+      <p>playing with multifluid models of spinning plasmas.</p>
     </div>
   </section>
 </div>
