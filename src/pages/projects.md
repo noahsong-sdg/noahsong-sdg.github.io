@@ -45,6 +45,14 @@ title: Projects
       <p>playing with multifluid models of spinning plasmas.</p>
     </div>
   </section>
+
+  <section class="project-card has-art">
+    <pre class="project-art" data-art="transmutation" aria-hidden="true">{{ art.transmutation }}</pre>
+    <div class="project-body">
+      <h3><a href="https://github.com/noahsong-sdg/tokamak-transmutation">fusion neutronics &amp; transmutation</a></h3>
+      <p>3d openmc + paramak + dagmc tokamak blanket models for gold, nuclear batteries, and medical isotopes, with 3d ports, spin-polarized sources, coupled depletion, and criticality scans.</p>
+    </div>
+  </section>
 </div>
 
 ### in my past
