@@ -59,6 +59,14 @@ title: Projects
 
 <div class="project-stack">
   <section class="project-card has-art">
+    <pre class="project-art" data-art="smes" aria-hidden="true">{{ art.smes }}</pre>
+    <div class="project-body">
+      <h3><a href="https://github.com/noahsong-sdg/smes-design">SMES for AI power smoothing</a></h3>
+      <p>(paused)</p>
+    </div>
+  </section>
+
+  <section class="project-card has-art">
     <pre class="project-art" data-art="mhd" aria-hidden="true">{{ art.mhd }}</pre>
     <div class="project-body">
       <h3><a href="https://github.com/noahsong-sdg/sc-mhd">superconducting mhd</a> <span class="project-year">(December 2026)</span></h3>
