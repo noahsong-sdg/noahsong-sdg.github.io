@@ -59,6 +59,14 @@ title: Projects
 
 <div class="project-stack">
   <section class="project-card has-art">
+    <pre class="project-art" data-art="mhd" aria-hidden="true">{{ art.mhd }}</pre>
+    <div class="project-body">
+      <h3><a href="https://github.com/noahsong-sdg/sc-mhd">superconducting mhd</a> <span class="project-year">(December 2026)</span></h3>
+      <p>built sims for superconducting MHD generators after seeing it in Wilson&rsquo;s <em>Superconducting Magnets</em>. unfortunately even with a free magnet it loses on the grid.</p>
+    </div>
+  </section>
+
+  <section class="project-card has-art">
     <pre class="project-art" data-art="niobium" aria-hidden="true">{{ art.niobium }}</pre>
     <div class="project-body">
       <h3><a href="https://github.com/noahsong-sdg/sc-dft-exp">Superconducting Stability &amp; DFT Benchmarks</a> <span class="project-year"></span></h3>
