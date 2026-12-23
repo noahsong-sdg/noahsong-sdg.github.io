@@ -279,18 +279,18 @@ blockquote {
   font-style: normal;
 }
 
-.project-art .c-a, .jet .c-a { color: #2463c4; }
-.project-art .c-b, .jet .c-b { color: #2f93e0; }
-.project-art .c-c, .jet .c-c { color: #6ee7ff; }
-.project-art .c-d, .jet .c-d { color: #e6fbff; }
-.project-art .c-e, .jet .c-e { color: #ffc24d; }
-.project-art .c-f, .jet .c-f { color: #ff8438; }
-.project-art .c-g, .jet .c-g { color: #ff4f93; }
-.project-art .c-h, .jet .c-h { color: #4fc3e8; }
-.project-art .c-i, .jet .c-i { color: #e6fbff; }
-.project-art .c-j, .jet .c-j { color: #6f5cf0; }
-.project-art .c-k, .jet .c-k { color: #a99bff; }
-.project-art .c-l, .jet .c-l { color: #51647d; }
+.project-art .c-a { color: #2463c4; }
+.project-art .c-b { color: #2f93e0; }
+.project-art .c-c { color: #6ee7ff; }
+.project-art .c-d { color: #e6fbff; }
+.project-art .c-e { color: #ffc24d; }
+.project-art .c-f { color: #ff8438; }
+.project-art .c-g { color: #ff4f93; }
+.project-art .c-h { color: #4fc3e8; }
+.project-art .c-i { color: #e6fbff; }
+.project-art .c-j { color: #6f5cf0; }
+.project-art .c-k { color: #a99bff; }
+.project-art .c-l { color: #51647d; }
 
 /* Atom Planetarium: the torus opens a drawer of its studies. */
 
@@ -447,94 +447,6 @@ blockquote {
   }
 }
 
-/* The /lists page: stealth jets drift behind the text, left to right. */
-
-main:has(.jet-sky) article {
-  position: relative;
-  isolation: isolate;
-  /* Tall enough for four jets, so the footer sits below them all. */
-  min-height: 62vh;
-}
-
-.jet-sky {
-  position: absolute;
-  top: -4rem;
-  bottom: 0;
-  left: calc(50% - 50vw);
-  width: 100vw;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: -1;
-  font: 0.42rem/1 Menlo, Consolas, "DejaVu Sans Mono", monospace;
-}
-
-.jet {
-  position: absolute;
-  left: 0;
-  margin: 0;
-  opacity: 0.42;
-  white-space: pre;
-  will-change: transform;
-  animation: jet-fly 34s linear infinite;
-}
-
-.jet:nth-child(1) { top: 2%; animation-delay: -4s; }
-.jet:nth-child(2) { top: 26%; animation-duration: 46s; animation-delay: -27s; }
-.jet:nth-child(3) { top: 50%; animation-duration: 40s; animation-delay: -15s; }
-.jet:nth-child(4) { bottom: 0; animation-duration: 52s; animation-delay: -38s; }
-
-/* Each jet its own paint. 1: graphite. 2: the site blues (default). 3: violet dusk. 4: navy, blue exhaust. */
-.jet:nth-child(1) .c-a { color: #2d3240; }
-.jet:nth-child(1) .c-b { color: #4d566b; }
-.jet:nth-child(1) .c-c { color: #8f99ae; }
-.jet:nth-child(1) .c-d { color: #dde2ec; }
-.jet:nth-child(3) .c-a { color: #3b2b70; }
-.jet:nth-child(3) .c-b { color: #6f5cf0; }
-.jet:nth-child(3) .c-c { color: #b3a6ff; }
-.jet:nth-child(3) .c-d { color: #f1ecff; }
-.jet:nth-child(3) .c-f { color: #ff4f93; }
-.jet:nth-child(4) .c-a { color: #18214a; }
-.jet:nth-child(4) .c-b { color: #2a3a80; }
-.jet:nth-child(4) .c-c { color: #4a62c8; }
-.jet:nth-child(4) .c-d { color: #a9bcff; }
-.jet:nth-child(4) .c-e { color: #9fe9ff; }
-.jet:nth-child(4) .c-f { color: #6ee7ff; }
-
-.jet i {
-  font-style: normal;
-}
-
-.jet .c-f {
-  animation: flame 0.18s steps(2) infinite;
-}
-
-@keyframes jet-fly {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(100vw); }
-}
-
-@keyframes flame {
-  50% { color: #ffc24d; }
-}
-
-.jet:nth-child(4) .c-f { animation-name: flame-cool; }
-
-@keyframes flame-cool {
-  50% { color: #e6fbff; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .jet {
-    left: 50%;
-    transform: translateX(-50%);
-    animation: none;
-  }
-
-  .jet .c-f {
-    animation: none;
-  }
-}
-
 /* Drawings after Boullée (lib/boullee.js): sepia ink with a few cool accents. */
 
 .boullee {
@@ -558,7 +470,6 @@ main:has(.jet-sky) article {
 .boullee .c-c { color: #c2ad8a; }
 .boullee .c-d { color: #f3e6cc; }
 .boullee .c-e { color: #ffc24d; }
-.boullee .c-g { color: #5d6b45; }
 .boullee .c-l { color: #51473a; }
 
 /* Cool accents: Boullée by way of Hyperion. */
@@ -600,7 +511,7 @@ body:has(.newton) { overflow-x: clip; }
 .newton pre {
   grid-area: 1 / 1;
   margin: 0;
-  /* 150 columns at ~0.6em each: about 95% of the window wide. */
+  /* 110 columns at ~0.6em each: about 70% of the window wide. */
   font-size: var(--newton-size, min(1.05vw, 1.1rem));
   overflow: visible;
 }

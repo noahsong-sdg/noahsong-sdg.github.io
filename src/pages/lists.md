@@ -1,6 +1,5 @@
 ---
 title: lists
-jets: [nighthawk, wing, canard, diamond]
 ---
 
 - [books](/lists/books/)
