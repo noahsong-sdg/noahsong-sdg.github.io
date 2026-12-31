@@ -232,8 +232,9 @@
     torus.classList.add("is-hidden");
     hint.classList.add("is-hidden");
 
+    const lastD = Math.max(0, subs.length - 1);
     const n = Math.max(sources.length, targets.length);
-    const layer = await fly(n + blade.length, HIT + POUR + 4 * 15 + 40 + TRAVEL, (i, time) => {
+    const layer = await fly(n + blade.length, HIT + POUR + lastD * 15 + 40 + TRAVEL, (i, time) => {
       if (i >= n) {
         const k = i - n, b = blade[k], from = letters[k % letters.length];
         const f = easeOut(clamp(time / FORM));
@@ -292,13 +293,14 @@
     drawer.classList.add("assembling", "leaving");
     torus.classList.add("is-hidden");
 
+    const lastD = Math.max(0, subs.length - 1);
     const n = Math.max(sources.length, pieces.length, heap.length);
-    const span = RETURN + 4 * 30 + 110;
+    const span = RETURN + lastD * 30 + 110;
     const layer = await fly(n, span, (i, time) => {
       const k = i % sources.length, s = sources[k];
       const from = i < pieces.length ? pieces[i] : i < pieces.length + heap.length ? heap[i - pieces.length] : null;
       if (!from) return { x: s.x, y: s.y, ch: s.ch, t: s.t, o: clamp((time - span * 0.5) / (span * 0.5)) };
-      const e = clamp((time - (4 - (from.d ?? 4)) * 30 - hash(i) * 110) / RETURN);
+      const e = clamp((time - (lastD - (from.d ?? lastD)) * 30 - hash(i) * 110) / RETURN);
       const ee = ease(e);
       const duplicate = i >= sources.length;
       return {

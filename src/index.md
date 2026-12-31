@@ -12,7 +12,7 @@ layout: page.njk
     - worked at a deep-tech startup using superconducting optoelectronics as neuromorphic computers.
 
 - cofounded a YC backed startup and did a part of the S26 batch before I parted ways with my cofounder midway through.
-- currently learning about superconductors (and applications), matter (de)compilers, and eschatology
+- currently learning about fusion neutronics & transmutation, beam-target & PMI physics, radiation materials, and solver-verified physics benchmarks
 - building interactive physics & techno-economic models at [atom planetarium](https://atom-planetarium.pages.dev/)
 
 [LinkedIn](https://www.linkedin.com/in/noah-j-song) · [X](https://x.com/theophorus7) · [GitHub](https://github.com/noahsong-sdg) · [Resume](/files/noahsong-resume.pdf)

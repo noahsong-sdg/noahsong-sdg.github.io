@@ -19,3 +19,5 @@ as the resume retain their existing URLs.
 The [resume](resume/README.md) has one HTML authoring source and an explicit PDF
 generation command. `npm run clean` removes only generated `public/`; it preserves
 source, dependencies, and the published PDF source asset.
+
+For blog voice, visual sourcing, `styleprofile` verification, and Plannotator review workflow, see [STYLE-GUIDE.md](STYLE-GUIDE.md) and [tools/README.md](tools/README.md).

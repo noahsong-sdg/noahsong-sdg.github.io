@@ -1,5 +1,7 @@
 # Writing a post
 
+For voice rules, visual sourcing, quantitative `styleprofile` verification, KaTeX currency escaping, and the blog-styled Plannotator review loop, see [../STYLE-GUIDE.md](../STYLE-GUIDE.md).
+
 Create a Markdown file in `src/posts`. Its filename becomes the title unless you add a `title` field. Start from `tools/Blog post.md`; Obsidian's Templates command fills its date placeholder when this folder is selected as the template folder. When copying manually, replace the placeholder with a quoted date such as `"2026-10-07"`.
 
 Write public text between `<!-- PUBLIC ESSAY START -->` and `<!-- PUBLIC ESSAY END -->`. Anything before or after those markers is omitted from the generated article. Both markers are required when either is present; a malformed pair stops the build instead of risking publication. Older posts without markers continue to publish in full. The GitHub repository is public, so do not commit genuinely private notes inside `src/posts`; keep those in the parent Obsidian vault outside this repository.

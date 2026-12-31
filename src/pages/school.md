@@ -5,9 +5,9 @@ nav: false
 
 
 # stuff 
-- Talk at Rocky Mountain Mathematical Physics seminar on mathematical formulism of Hartree Fock (Spring 2025)
-- Talk at Rocky mountain mathphys seminar on mathematical formulism of Coupled Cluster (Spring 2025)
-- Poster presentation on topological data analysis on Tchaikovsky Rococo variations (Spring 2023)
+- Talk at Rocky Mountain Mathematical Physics seminar on mathematical formalism of Hartree Fock (Spring 2025)
+- Talk at Rocky mountain mathphys seminar on mathematical formalism of Coupled Cluster (Spring 2025)
+- Poster presentation on topological data analysis on Tchaikovsky Rococo variations (Spring 2024)
 
 # grading
 - MATH3001: Analysis I (Fall 2024) 
@@ -15,6 +15,10 @@ nav: false
 - MATH2002: Number Systems (Spring 2024)
 
 # courses
+- ### Spring 2026
+	- PHYS: Electricity & Magnetism II
+	- PHYS: Junior Lab
+	- Upper-division writing
 - ### Fall 2025
 	- Topics in topology (infinity categories)
 	- Quantum physics II

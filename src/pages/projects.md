@@ -6,7 +6,7 @@ title: Projects
 
 <div class="project-stack">
   <section class="project-card has-art has-drawer">
-    <button class="art-toggle" type="button" aria-expanded="true" aria-controls="atom-studies" aria-label="Show the five Atom Planetarium studies">
+    <button class="art-toggle" type="button" aria-expanded="true" aria-controls="atom-studies" aria-label="Show the ten Atom Planetarium studies">
       <pre class="project-art" data-art="tokamak" aria-hidden="true">{{ art.tokamak }}</pre>
     </button>
     <div class="project-body">
@@ -35,7 +35,39 @@ title: Projects
         <pre class="project-art sub-art" data-art="antares" aria-hidden="true">{{ art.antares }}</pre>
         <strong class="drawer-title">Antares Microreactor</strong>
       </a>
+      <a class="drawer-row" style="--i: 5" href="https://atom-planetarium.pages.dev/beam-fusion">
+        <pre class="project-art sub-art" data-art="beamFusion" aria-hidden="true">{{ art.beamFusion }}</pre>
+        <strong class="drawer-title">Beam-Driven Fusion</strong>
+      </a>
+      <a class="drawer-row" style="--i: 6" href="https://atom-planetarium.pages.dev/zenno">
+        <pre class="project-art sub-art" data-art="zenno" aria-hidden="true">{{ art.zenno }}</pre>
+        <strong class="drawer-title">Zenno Z01 Supertorquer</strong>
+      </a>
+      <a class="drawer-row" style="--i: 7" href="https://atom-planetarium.pages.dev/spinor">
+        <pre class="project-art sub-art" data-art="spinor" aria-hidden="true">{{ art.spinor }}</pre>
+        <strong class="drawer-title">Spinor MagFab SMES</strong>
+      </a>
+      <a class="drawer-row" style="--i: 8" href="https://atom-planetarium.pages.dev/maritime">
+        <pre class="project-art sub-art" data-art="maritime" aria-hidden="true">{{ art.maritime }}</pre>
+        <strong class="drawer-title">Maritime Yinsen Tokamak</strong>
+      </a>
+      <a class="drawer-row" style="--i: 9" href="https://atom-planetarium.pages.dev/seawater-uranium">
+        <pre class="project-art sub-art" data-art="seawater" aria-hidden="true">{{ art.seawater }}</pre>
+        <strong class="drawer-title">Uranium from Seawater</strong>
+      </a>
     </div>
+  </section>
+
+  <section class="project-card">
+    <h3><a href="https://github.com/noahsong-sdg/physics-evals">Physics-Evals</a></h3>
+  </section>
+
+  <section class="project-card">
+    <h3><a href="/writing/is-beam-driven-fusion-dead-in-the-water/">Beam-Driven Fusion</a> <span class="project-year">(<a href="https://github.com/noahsong-sdg/beam-driven-fusion">code</a>)</span></h3>
+  </section>
+
+  <section class="project-card">
+    <h3>Driven PMI</h3>
   </section>
 
   <section class="project-card has-art">
@@ -134,7 +166,7 @@ title: Projects
   </section>
 
   <section class="project-card">
-    <h3><a href="/school/">School</a> <span class="project-year">(Fall 2023–Fall 2025)</span></h3>
+    <h3><a href="/school/">School</a> <span class="project-year">(Fall 2023–Spring 2026)</span></h3>
   </section>
 </div>
 

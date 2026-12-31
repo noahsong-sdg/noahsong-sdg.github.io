@@ -6,6 +6,10 @@ permalink: /lists/books/index.html
 
 # 2026
 
+- Where is my flying car? - J. Storrs Hall
+- Middlemarch - George Eliot
+- The Score Takes Care of Itself - Bill Walsh
+- Writings in Time of War - Pierre Teilhard
 - Mere Christendom - Douglas Wilson
 - Eschatology and the Technological Future - Michael S. Burdett
 - Consider Phlebas - Iain M. Banks
@@ -22,6 +26,7 @@ permalink: /lists/books/index.html
 - Autobiography of Andrew Carnegie
 - Shoe dog - Phil Knight
 - Napoleon - Andrew Roberts
+- the old man and the sea
 - The Best of All Possible Worlds - Michael Kempe
 - The Rise and Fall of Athens (plutarch's lives) - Plutarch
 - the brothers k
