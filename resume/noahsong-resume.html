@@ -93,7 +93,7 @@
     }
     .skills-grid {
       display: grid;
-      grid-template-columns: 1.55fr 1fr;
+      grid-template-columns: 1.15fr 1fr;
       column-gap: 14pt;
       margin-left: 12pt;
       margin-top: 1pt;
@@ -141,16 +141,16 @@
 
   <section>
     <h2>Technical Skills</h2>
-    <div class="skills-line"><strong>Programming Languages:</strong> Python, C++, TypeScript, Rust, Julia, LaTeX</div>
+    <div class="skills-line"><strong>Programming Languages:</strong> Python, C++, Julia, LaTeX</div>
     <div><strong>Libraries and Tools:</strong></div>
     <div class="skills-grid">
       <ul>
-        <li><strong>Scientific &amp; Simulation:</strong> OpenMC, OpenFOAM, IBSimu, CadQuery/Gmsh/DAGMC, WarpX, Z3, Quantum ESPRESSO/LAMMPS</li>
-        <li><strong>Data &amp; ML:</strong> NumPy, SciPy, Pandas, Polars, PyTorch, JAX, scikit-learn; basic CUDA</li>
+        <li><strong>Data Processing:</strong> Numpy, Pandas, Polars, Scipy</li>
+        <li><strong>Machine Learning:</strong> Pytorch, Sci-Kit Learn, JAX; basic CUDA.</li>
       </ul>
       <ul>
         <li><strong>Management:</strong> Git, Docker</li>
-        <li><strong>Compute:</strong> SLURM High Performance Computing</li>
+        <li><strong>Misc:</strong> SLURM High Performance Computing</li>
       </ul>
     </div>
     <div class="skills-line"><strong>Graduate Courses:</strong> Abstract Algebra I + II; Topology I + II; Computational Chemistry; Infinity Category Theory</div>
@@ -223,9 +223,9 @@
   <section>
     <h2>Selected Technical Projects</h2>
     <ul>
-      <li><strong>Atom Planetarium</strong> (<a href="https://atom-planetarium.pages.dev/">atom-planetarium.pages.dev</a>, <em>Jul 2026 &ndash; Present</em>): 10 interactive physics &amp; techno-economic studies/workbenches (plasma centrifuges, beam-driven fusion, SMES, EUV-FEL, HTS supply chains, microreactors, seawater uranium) built in TypeScript and Rust/WASM with explicit scope registries and automated numerical/UI verification.</li>
-      <li><strong>Physics-Evals</strong> (<a href="https://github.com/noahsong-sdg/physics-evals">noahsong-sdg/physics-evals</a>, <em>Dec 2026 &ndash; Present</em>): 16-task zero-LLM-judge containerized benchmark re-executing industrial solvers (OpenMC, OpenFOAM, IBSimu, pyTDGL, Cantera) inside network-isolated Docker harnesses with blind holdouts, paired with a Kaggle $5M RFB proposal.</li>
-      <li><strong>Fusion Neutronics, Beam-Driven Fusion &amp; OpenMC</strong> (<em>Dec 2026 &ndash; Present</em>): Upstream OpenMC fix (<a href="https://github.com/openmc-dev/openmc/pull/4301" style="white-space:nowrap">openmc-dev/openmc#4301</a>); 3D OpenMC/OpenFOAM/IBSimu beam-driven D&ndash;T suite (<a href="https://github.com/noahsong-sdg/beam-driven-fusion">beam-driven-fusion</a>); 3D DAGMC tokamak transmutation &amp; depletion suite (<a href="https://github.com/noahsong-sdg/tokamak-transmutation">tokamak-transmutation</a>); and coupled C++20/WarpX/Z3 driven plasma&ndash;material interface engine (driven-pmi).</li>
+      <li><strong>Atom Planetarium</strong> (<a href="https://atom-planetarium.pages.dev/">atom-planetarium.pages.dev</a>, <em>Jul 2026 &ndash; Present</em>): Interactive browser workbench for rotating plasma centrifuge, superconducting magnetic energy storage (SMES), and fusion beam-target studies, backed by explicit scope registries and a 1,728-test numerical/UI suite.</li>
+      <li><strong>Plasma Centrifuge Stability &amp; Multifluid Modeling</strong> (<em>Fall 2026</em>): Performed 1D radial shear linear stability analysis (~15 &mu;s e-folding growth vs. 2.5 ms discharge pulses) and diagnosed operator-splitting stalls and species-heating sensitivity in axisymmetric multifluid centrifuge models.</li>
+      <li><strong>Superconducting Magnet &amp; Stability Studies</strong> (<em>Fall 2026</em>): Coupled finite-element mechanics, quench, and 20-year techno-economic modeling of REBCO/NbTi SMES for AI-cluster load smoothing, alongside public microscopic Nb magnetic-stability benchmarks (<a href="https://github.com/noahsong-sdg/sc-dft-exp">sc-dft-exp</a>, 165-test SRF suite).</li>
     </ul>
   </section>
 
