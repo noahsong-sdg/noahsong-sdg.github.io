@@ -100,6 +100,15 @@ a {
   text-underline-offset: 0.08em;
 }
 
+button,
+a,
+summary,
+input,
+select,
+[role="button"] {
+  touch-action: manipulation;
+}
+
 a:hover {
   color: var(--ion);
 }
@@ -262,16 +271,29 @@ blockquote {
 }
 
 .project-art {
+  position: relative;
   width: 40ch;
   height: 20em;
   overflow: hidden;
   font: 0.5rem/1 Menlo, Consolas, "DejaVu Sans Mono", monospace;
   color: var(--ion);
   user-select: none;
-  /* A faint brightness sweep that leaves the colors alone. */
-  -webkit-mask: linear-gradient(110deg, rgb(0 0 0 / 0.78) 40%, #000 50%, rgb(0 0 0 / 0.78) 60%) 0 0 / 300% 100%;
-  mask: linear-gradient(110deg, rgb(0 0 0 / 0.78) 40%, #000 50%, rgb(0 0 0 / 0.78) 60%) 0 0 / 300% 100%;
+}
+
+/* S-tier compositor sheen (transform-only) paused automatically when offscreen. */
+.project-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 36%, rgb(255 255 255 / 0.14) 50%, transparent 64%);
+  transform: translate3d(-120%, 0, 0);
   animation: shimmer 5s linear infinite;
+  animation-play-state: paused;
+}
+
+.project-art.is-visible::after {
+  animation-play-state: running;
 }
 
 .project-art i {
@@ -409,14 +431,11 @@ blockquote {
   height: 100vh;
   pointer-events: none;
   z-index: 10;
-  animation: none;
-  -webkit-mask: none;
-  mask: none;
 }
 
 @keyframes shimmer {
-  from { -webkit-mask-position: 150% 0; mask-position: 150% 0; }
-  to { -webkit-mask-position: -150% 0; mask-position: -150% 0; }
+  from { transform: translate3d(-120%, 0, 0); }
+  to { transform: translate3d(120%, 0, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -425,10 +444,9 @@ blockquote {
     animation: none;
   }
 
-  .project-art {
+  .project-art::after {
     animation: none;
-    -webkit-mask: none;
-    mask: none;
+    display: none;
   }
 }
 
@@ -477,86 +495,232 @@ blockquote {
 .boullee .c-k { color: #4f7cff; }
 .boullee .c-m { color: #a98bff; }
 
-/* Homepage: Newton's cenotaph faint behind the text. */
 /* Page content sits close under the title. */
 header + main { margin-top: 1.5rem; }
 
-/* Positioned against the whole page body, not the text column. */
-body:has(.newton) {
-  position: relative;
-  isolation: isolate;
-}
-
-/* Clip the wide drawing at the window edges. Set on html too: otherwise the
-   body's overflow passes up to the viewport and the page scrolls sideways. */
-html:has(.newton),
-body:has(.newton) { overflow-x: clip; }
-
-/* Sized to the whole window, not the text column: centered on the page, its top
-   just under the navbar, level with the name. */
-.newton {
-  position: absolute;
-  top: 5.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: -1;
-  display: grid;
-  width: max-content;
-  pointer-events: none;
-  opacity: 0.32;
-  /* Muted, so the text in front stays easy to read. */
-  filter: saturate(0.65);
-}
-
-.newton pre {
-  grid-area: 1 / 1;
-  margin: 0;
-  /* 110 columns at ~0.6em each: about 70% of the window wide. */
-  font-size: var(--newton-size, min(1.05vw, 1.1rem));
-  overflow: visible;
-}
-
-/* The armillary rings are drawn in link gold elsewhere; here they are pale stone,
-   so nothing behind the text looks like a link. */
-.newton .c-e { color: #d8cbb2; }
-
-.newton .newton-night,
-.newton.is-night .newton-day { visibility: hidden; }
-.newton.is-night .newton-night { visibility: visible; }
-
-/* Writing: the opera section, its side walls running to the screen edges. */
-.opera {
-  width: 100vw;
-  margin: 0 0 2.5rem calc(50% - 50vw);
+/* Interactive step-controlled diagram widgets (controls strictly below visual, zero CLS). */
+.interactive-figure {
+  margin: 2rem 0;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--surface);
   overflow: hidden;
 }
 
-.opera pre {
-  width: max-content;
-  margin: 0;
+.interactive-figure .if-stage {
   position: relative;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 0.55rem;
-  overflow: visible;
+  width: 100%;
+  aspect-ratio: 920 / 320;
+  background: #040911;
 }
 
-/* A few characters flash now and then, like light catching stone. */
-.boullee .spark {
-  animation: spark 1.4s ease-out;
+.interactive-figure .if-stage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-@keyframes spark {
-  0% { color: inherit; text-shadow: none; }
-  25% { color: #fff; text-shadow: 0 0 6px #9fe9ff, 0 0 12px #4f7cff; }
-  100% { text-shadow: none; }
+.interactive-figure .if-controls {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--border);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  margin-top: 0;
+}
+
+.interactive-figure .if-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: 0;
+}
+
+.interactive-figure .if-step-btn,
+.interactive-figure .if-btn {
+  font: 500 0.8rem/1.3 "Space Grotesk", system-ui, sans-serif;
+  color: var(--muted);
+  background: #081320;
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+  padding: 0.5rem 0.55rem;
+  cursor: pointer;
+  text-align: left;
+  min-height: 2.5rem;
+  margin-top: 0;
+  transition: border-color 140ms ease, color 140ms ease;
+}
+
+.interactive-figure .if-step-btn[aria-pressed="true"],
+.interactive-figure .if-btn[aria-pressed="true"] {
+  color: var(--text);
+  border-color: var(--ion);
+  background: #0d2336;
+}
+
+.interactive-figure .if-step-btn[data-step="2"][aria-pressed="true"] {
+  border-color: #ff8c42;
+  background: #29170f;
+}
+
+.interactive-figure .if-step-btn[data-step="3"][aria-pressed="true"],
+.interactive-figure .if-step-btn[data-step="4"][aria-pressed="true"] {
+  border-color: var(--gold);
+  background: #26200f;
+}
+
+.interactive-figure .if-step-btn[data-step="5"][aria-pressed="true"] {
+  border-color: #ff5a67;
+  background: #2c1118;
+}
+
+.interactive-figure .if-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0;
+}
+
+.interactive-figure .if-btn {
+  text-align: center;
+  padding: 0.45rem 0.8rem;
+}
+
+.interactive-figure .if-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.interactive-figure .if-readout {
+  margin: 0;
+  flex: 1 1 16rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--text);
+  min-height: 2.9em;
+}
+
+.interactive-figure .if-counter {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 3.5ch;
+  text-align: right;
+  margin-left: auto;
+}
+
+.interactive-figure figcaption {
+  margin: 0;
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* S-tier compositor-only state transitions & ambient motion inside the PMI step diagram. */
+.pmi-svg .pmi-layer {
+  opacity: 0;
+  transition: opacity 260ms ease, transform 260ms ease;
+}
+
+.pmi-svg[data-step="1"] .pmi-badge-ok,
+.pmi-svg[data-step="2"] .pmi-badge-ok,
+.pmi-svg[data-step="3"] .pmi-badge-ok,
+.pmi-svg[data-step="4"] .pmi-badge-ok { opacity: 1; }
+.pmi-svg[data-step="5"] .pmi-badge-trip { opacity: 1; }
+
+.pmi-svg[data-step="2"] .pmi-hotspot,
+.pmi-svg[data-step="3"] .pmi-hotspot,
+.pmi-svg[data-step="4"] .pmi-hotspot,
+.pmi-svg[data-step="5"] .pmi-hotspot {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.pmi-svg .pmi-hotspot {
+  transform-origin: 674px 180px;
+  transform: scale(0.45);
+}
+
+.pmi-svg[data-step="3"] .pmi-vapor,
+.pmi-svg[data-step="4"] .pmi-vapor,
+.pmi-svg[data-step="5"] .pmi-vapor { opacity: 0.9; }
+
+.pmi-svg[data-step="4"] .pmi-coating,
+.pmi-svg[data-step="5"] .pmi-coating { opacity: 0.95; }
+
+.pmi-svg[data-step="5"] .pmi-trip { opacity: 1; }
+
+.pmi-svg .pmi-beam-dot {
+  animation: pmiBeamMove 1.8s linear infinite;
+  animation-play-state: paused;
+}
+.pmi-svg .pmi-beam-dot-2 { animation-delay: -0.6s; }
+.pmi-svg .pmi-beam-dot-3 { animation-delay: -1.2s; }
+
+.pmi-svg .pmi-vapor-puff {
+  animation: pmiVaporDrift 2.4s ease-out infinite;
+  animation-play-state: paused;
+}
+.pmi-svg .pmi-vapor-puff-2 { animation-delay: -0.8s; }
+.pmi-svg .pmi-vapor-low {
+  animation: pmiVaporLow 2.4s ease-out infinite;
+  animation-play-state: paused;
+}
+
+.pmi-svg .pmi-back-e {
+  animation: pmiBackE 1.6s ease-in infinite;
+  animation-play-state: paused;
+}
+.pmi-svg .pmi-back-e-2 { animation-delay: -0.5s; }
+
+[data-pmi-loop][data-motion="running"] .pmi-beam-dot,
+[data-pmi-loop][data-motion="running"] .pmi-vapor-puff,
+[data-pmi-loop][data-motion="running"] .pmi-vapor-low,
+[data-pmi-loop][data-motion="running"] .pmi-back-e {
+  animation-play-state: running;
+}
+
+@keyframes pmiBeamMove {
+  0% { transform: translateX(0px); opacity: 0; }
+  12% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(520px); opacity: 0; }
+}
+
+@keyframes pmiVaporDrift {
+  0% { transform: translate(0px, 0px) scale(0.5); opacity: 0; }
+  15% { opacity: 0.85; }
+  85% { opacity: 0.25; }
+  100% { transform: translate(-310px, -42px) scale(1.4); opacity: 0; }
+}
+
+@keyframes pmiVaporLow {
+  0% { transform: translate(0px, 0px) scale(0.5); opacity: 0; }
+  15% { opacity: 0.8; }
+  85% { opacity: 0.2; }
+  100% { transform: translate(-300px, 44px) scale(1.4); opacity: 0; }
+}
+
+@keyframes pmiBackE {
+  0% { transform: translateX(0px); opacity: 0; }
+  15% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(-310px); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .boullee .spark { animation: none; }
+  .pmi-svg .pmi-layer { transition: none; }
+  .pmi-svg .pmi-beam-dot,
+  .pmi-svg .pmi-vapor-puff,
+  .pmi-svg .pmi-vapor-low,
+  .pmi-svg .pmi-back-e { animation: none; }
 }
 
 @media (max-width: 640px) {
   .boullee { font-size: 0.24rem; }
-  .opera pre { font-size: 0.3rem; }
+  .interactive-figure .if-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
