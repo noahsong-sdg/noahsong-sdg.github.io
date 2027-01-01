@@ -132,7 +132,7 @@ article img {
   margin: 2rem auto;
 }
 
-.table-scroll, .katex-display {
+.prose pre, .table-scroll, .katex-display {
   max-width: 100%;
   overflow-x: auto;
 }
@@ -372,6 +372,8 @@ blockquote {
 
 .drawer-row {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  container-type: inline-size;
   justify-items: center;
   align-content: start;
   gap: 0.5rem;
@@ -394,6 +396,8 @@ blockquote {
 }
 
 .drawer-title {
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-size: 0.85rem;
   color: var(--gold);
 }
@@ -401,34 +405,32 @@ blockquote {
 .sub-art {
   width: 36ch;
   height: 14em;
-  font-size: 0.4rem;
+  font-size: min(0.4rem, 4.5cqi);
 }
 
 /* While pieces are in flight, the drawings they will form stay blank. */
 .assembling .sub-art,
-.project-art.is-hidden,
-.drawer-hint.is-hidden {
+.project-art.is-hidden {
   visibility: hidden;
 }
 
-.project-drawer.leaving .drawer-row {
-  animation: drawer-out 0.3s calc((9 - var(--i, 0)) * 0.03s) both;
+.drawer-hint.is-hidden {
+  opacity: 0;
+}
+
+.project-drawer.measuring .drawer-row {
+  animation: none;
 }
 
 @keyframes drawer-in {
   from { opacity: 0; transform: translateY(-0.6rem); }
 }
 
-@keyframes drawer-out {
-  to { opacity: 0; transform: translateY(-0.6rem); }
-}
-
 .art-flight {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   z-index: 10;
 }
@@ -439,9 +441,12 @@ blockquote {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .drawer-row,
-  .project-drawer.leaving .drawer-row {
+  .drawer-row {
     animation: none;
+  }
+
+  .drawer-hint span {
+    transition: none;
   }
 
   .project-art::after {
@@ -474,9 +479,15 @@ blockquote {
   color: #7d6c55;
 }
 
+article:has(> .boullee-wide) {
+  container-type: inline-size;
+}
+
 .boullee-wide {
+  /* 150 columns at roughly 0.602em per glyph. */
+  font-size: min(0.42rem, 1.1cqi);
   width: max-content;
-  max-width: 100vw;
+  max-width: 100%;
   position: relative;
   left: 50%;
   transform: translateX(-50%);
@@ -508,16 +519,16 @@ header + main { margin-top: 1.5rem; }
 }
 
 .interactive-figure .if-stage {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 920 / 320;
+  overflow-x: auto;
+  touch-action: pan-x pan-y;
   background: #040911;
 }
 
 .interactive-figure .if-stage svg {
   display: block;
   width: 100%;
-  height: 100%;
+  min-width: 640px;
+  height: auto;
 }
 
 .interactive-figure .if-controls {
@@ -548,7 +559,6 @@ header + main { margin-top: 1.5rem; }
   text-align: left;
   min-height: 2.5rem;
   margin-top: 0;
-  transition: border-color 140ms ease, color 140ms ease;
 }
 
 .interactive-figure .if-step-btn[aria-pressed="true"],
@@ -587,18 +597,32 @@ header + main { margin-top: 1.5rem; }
   padding: 0.45rem 0.8rem;
 }
 
+.interactive-figure .if-btn[data-play] {
+  min-width: 6.5rem;
+}
+
 .interactive-figure .if-btn:disabled {
   opacity: 0.45;
   cursor: default;
 }
 
 .interactive-figure .if-readout {
+  display: grid;
   margin: 0;
   flex: 1 1 16rem;
   font-size: 0.85rem;
   line-height: 1.45;
   color: var(--text);
-  min-height: 2.9em;
+}
+
+.if-readout > p {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+
+.if-readout > [aria-hidden="true"] {
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .interactive-figure .if-counter {
@@ -639,8 +663,15 @@ header + main { margin-top: 1.5rem; }
 }
 
 .pmi-svg .pmi-hotspot {
-  transform-origin: 674px 180px;
+  transform-box: fill-box;
+  transform-origin: center;
   transform: scale(0.45);
+}
+
+.pmi-svg .pmi-vapor-puff,
+.pmi-svg .pmi-vapor-low {
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 .pmi-svg[data-step="3"] .pmi-vapor,
@@ -652,41 +683,30 @@ header + main { margin-top: 1.5rem; }
 
 .pmi-svg[data-step="5"] .pmi-trip { opacity: 1; }
 
-.pmi-svg .pmi-beam-dot {
+/* Only attach looping keyframe animations while running so paused manual steps stay visible at opacity: 1. */
+[data-pmi-loop][data-motion="running"] .pmi-beam-dot {
   animation: pmiBeamMove 1.8s linear infinite;
-  animation-play-state: paused;
 }
-.pmi-svg .pmi-beam-dot-2 { animation-delay: -0.6s; }
-.pmi-svg .pmi-beam-dot-3 { animation-delay: -1.2s; }
+[data-pmi-loop][data-motion="running"] .pmi-beam-dot-2 { animation-delay: -0.6s; }
+[data-pmi-loop][data-motion="running"] .pmi-beam-dot-3 { animation-delay: -1.2s; }
 
-.pmi-svg .pmi-vapor-puff {
+[data-pmi-loop][data-motion="running"] .pmi-vapor-puff {
   animation: pmiVaporDrift 2.4s ease-out infinite;
-  animation-play-state: paused;
 }
-.pmi-svg .pmi-vapor-puff-2 { animation-delay: -0.8s; }
-.pmi-svg .pmi-vapor-low {
+[data-pmi-loop][data-motion="running"] .pmi-vapor-low {
   animation: pmiVaporLow 2.4s ease-out infinite;
-  animation-play-state: paused;
 }
 
-.pmi-svg .pmi-back-e {
-  animation: pmiBackE 1.6s ease-in infinite;
-  animation-play-state: paused;
-}
-.pmi-svg .pmi-back-e-2 { animation-delay: -0.5s; }
-
-[data-pmi-loop][data-motion="running"] .pmi-beam-dot,
-[data-pmi-loop][data-motion="running"] .pmi-vapor-puff,
-[data-pmi-loop][data-motion="running"] .pmi-vapor-low,
 [data-pmi-loop][data-motion="running"] .pmi-back-e {
-  animation-play-state: running;
+  animation: pmiBackE 1.6s ease-in infinite;
 }
+[data-pmi-loop][data-motion="running"] .pmi-back-e-2 { animation-delay: -0.5s; }
 
 @keyframes pmiBeamMove {
   0% { transform: translateX(0px); opacity: 0; }
   12% { opacity: 1; }
   90% { opacity: 1; }
-  100% { transform: translateX(520px); opacity: 0; }
+  100% { transform: translateX(329px); opacity: 0; }
 }
 
 @keyframes pmiVaporDrift {
@@ -707,7 +727,7 @@ header + main { margin-top: 1.5rem; }
   0% { transform: translateX(0px); opacity: 0; }
   15% { opacity: 1; }
   90% { opacity: 1; }
-  100% { transform: translateX(-310px); opacity: 0; }
+  100% { transform: translateX(-285px); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -719,7 +739,7 @@ header + main { margin-top: 1.5rem; }
 }
 
 @media (max-width: 640px) {
-  .boullee { font-size: 0.24rem; }
+  .interactive-figure .if-stage svg { min-width: 920px; }
   .interactive-figure .if-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

@@ -56,6 +56,21 @@ title: Projects
         <strong class="drawer-title">Uranium from Seawater</strong>
       </a>
     </div>
+    <script>
+      (() => {
+        const drawer = document.getElementById("atom-studies");
+        const card = drawer.parentElement;
+        const buttons = card.querySelectorAll("[aria-controls]");
+        function toggle() {
+          const open = drawer.hidden;
+          drawer.hidden = !open;
+          card.classList.toggle("is-open", open);
+          buttons.forEach(button => button.setAttribute("aria-expanded", String(open)));
+        }
+        buttons.forEach(button => { button.onclick = toggle; });
+        toggle();
+      })();
+    </script>
   </section>
 
   <section class="project-card">
