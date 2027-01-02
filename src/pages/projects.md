@@ -81,6 +81,10 @@ title: Projects
     <h3><a href="/writing/is-beam-driven-fusion-dead-in-the-water/">Beam-Driven Fusion</a> <span class="project-year">(<a href="https://github.com/noahsong-sdg/beam-driven-fusion">code</a>)</span></h3>
   </section>
 
+  <section class="project-card">
+    <h3>Driven PMI</h3>
+  </section>
+
   <section class="project-card has-art">
     <pre class="project-art" data-art="plasma" aria-hidden="true">{{ art.plasma }}</pre>
     <div class="project-body">
